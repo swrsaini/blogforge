@@ -1,3 +1,4 @@
+import bcrypt from 'bcrypt';
 import User from "../models/users.js";
 
 export const isUserExist = async(req,res,next)=>{
@@ -24,8 +25,27 @@ export const isUserExist = async(req,res,next)=>{
     }
 }
 
-// export const isUserAuthenticated = (req,res,next){
-    
-// }
+export const isUserPasswordValid = async(req,res,next)=>{
+    const {username, password} = req.body;
+    try{
+        const user = await User.findOne({username});
+        if(!user){
+            return res.status(404).json({
+                success: false,
+                message: 'user not found'
+            })
+        }
+        const isCorrect = await bcrypt.compare(password, user.passwordHash);
 
-export default isUserExist;
+        if(!isCorrect){
+            return res.json({
+                success: false,
+                message: 'Invalid Password'});
+        }
+        return next();
+    }
+    catch(err){
+        console.log(err);
+        return res.json({err:err});
+    }
+}
