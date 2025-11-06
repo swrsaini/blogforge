@@ -1,5 +1,4 @@
-const mongoose = require('mongoose');
-const connectDB = require('../config/db');
+import mongoose from "mongoose";
 
 const userSchema = mongoose.Schema({
     username: {
@@ -11,7 +10,6 @@ const userSchema = mongoose.Schema({
     fullname: {
         type: String,
         required: true,
-        unique: true,
         trim: true,
     },
     email: {
@@ -30,19 +28,16 @@ const userSchema = mongoose.Schema({
     },
     followers: [{
         type: mongoose.Schema.Types.ObjectId,
-        ref:'User'
+        ref: 'User'
     }],
     following: [{
         type: mongoose.Schema.Types.ObjectId,
-        ref:'User'
-    }] 
-},{
+        ref: 'User'
+    }]
+}, {
     timestamps: true
-})
+});
 
-userSchema.createIndex({email: 1},{unique: true});
-userSchema.createIndex({username: 1},{unique: true})
+const User = mongoose.model('User', userSchema);
 
-const User = mongoose.model('User',userSchema)
-
-module.exports = User;
+export default User;

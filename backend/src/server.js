@@ -1,6 +1,8 @@
-const express = require('express');
-const dotenv = require('dotenv');
-const connectDB = require('./config/db');
+import express from "express";
+import dotenv from "dotenv";
+import connectDB from "./config/db.js";
+import authRouter from "./routes/authRoutes.js";
+
 
 // Load environment variables
 dotenv.config();
@@ -15,13 +17,11 @@ app.use(express.json());
 connectDB();
 
 // Routes
-app.post('/signin', (req, res) => {
-  res.send('Signin route');
-});
+app.use('/api/auth', authRouter);
 
-app.post('/signup', (req, res) => {
-  res.send('Signup route');
-});
+
+
+
 
 app.get('/', (req, res) => {
   res.send('Hello from BlogForge API 🚀');
