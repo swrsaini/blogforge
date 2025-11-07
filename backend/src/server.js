@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import authRouter from "./routes/authRoutes.js";
+import { isAuthenticated } from "./middleware/authMiddleware.js";
 
 
 // Load environment variables
@@ -18,6 +19,10 @@ connectDB();
 
 // Routes
 app.use('/api/auth', authRouter);
+
+app.get('/users',isAuthenticated,(req,res)=>{
+  res.send('users')
+})
 
 
 
